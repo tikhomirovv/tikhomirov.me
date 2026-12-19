@@ -6,6 +6,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import YandexMetrika from "../components/YandexMetrika.astro";
 import type { Lang } from "../i18n/config";
 import { defaultLang } from "../i18n/config";
+import { SITE_EMAIL, SITE_URL } from "../site/site-links";
 
 interface Props {
   title: string;
@@ -15,6 +16,25 @@ interface Props {
 }
 
 const { title, lang = defaultLang, description } = Astro.props;
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Valerii Tikhomirov",
+  alternateName: lang === "ru" ? "Валерий Тихомиров" : undefined,
+  url: Astro.site?.origin,
+  email: SITE_EMAIL,
+  jobTitle: "Backend-Focused Senior Full-Stack Engineer",
+  sameAs: [SITE_URL.githubProfile, SITE_URL.telegram],
+  knowsAbout: [
+    "Production operations",
+    "PHP",
+    "Go",
+    "PostgreSQL",
+    "Site reliability",
+    "SaaS",
+  ],
+};
 ---
 
 <!doctype html>
@@ -25,6 +45,8 @@ const { title, lang = defaultLang, description } = Astro.props;
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="describedby" href="/llms.txt" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
   </head>
   <body class="terminal">
     <!-- Single place for page chrome: consistent top spacing for all routes. -->
