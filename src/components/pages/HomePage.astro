@@ -1,8 +1,14 @@
 ---
+/**
+ * Tree-hub home page for both EN (/) and RU (/ru/):
+ * personal intro + two equal service doors (Production Care / Contract Dev) + 2026 proof.
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "../../layouts/Layout.astro";
 import SiteNav from "../SiteNav.astro";
 import { getEntry, render } from "astro:content";
 import type { Lang } from "../../i18n/config";
+
 interface Props {
   lang: Lang;
 }
@@ -17,94 +23,142 @@ if (!entry) {
 
 const { Content } = await render(entry);
 const { title } = entry.data;
+
+const careHref = getRelativeLocaleUrl(lang, "care");
+const workHref = getRelativeLocaleUrl(lang, "work-with-me");
+const casesHref = getRelativeLocaleUrl(lang, "selected-work");
+const resumeHref = getRelativeLocaleUrl(lang, "resume");
+
+const ui =
+  lang === "ru"
+    ? {
+        description:
+          "Валерий Тихомиров — Senior Full-Stack разработчик: поддержка и надёжность продакшена по подписке, проектная разработка бэкенда и фронтенда.",
+        doorsTitle: "Чем могу помочь",
+        doors: [
+          {
+            title: "Чтобы проект стабильно работал",
+            body: "Платный техосмотр продакшена, наведение порядка и спокойная ежемесячная поддержка сайтов, сервисов, API и ботов с пакетом часов и отчётом.",
+            cta: "Поддержка и техосмотр →",
+            href: careHref,
+          },
+          {
+            title: "Разработка, доработка, починка",
+            body: "Проектные и контрактные задачи: бэкенд, API, биллинг, миграции, ускорение БД, боты и фронтенд на Vue, React или Astro по готовому дизайну.",
+            cta: "Формат разработки →",
+            href: workHref,
+          },
+        ],
+        proofTitle: "Ключевые результаты",
+        proofs: [
+          {
+            title: "MindLog — независимый SaaS с 2019",
+            body: "13 700+ пользователей, платящие подписчики, автоматический биллинг с возвратами и чеками, отбитый многонедельный брутфорс и ночной переезд инфраструктуры через Ansible.",
+          },
+          {
+            title: "Миграция Yii2 PHP 7 → 8.4 за 2 дня",
+            body: "Мажорные обновления зависимостей, 783 ошибки PHPStan (level 5) → 0, автотесты, фиксация анализа в CI и ноль регрессий после выкатки.",
+          },
+          {
+            title: "Ускорение Go-бэкенда: 20+ с → ~1 с",
+            body: "Профилирование GraphQL-дашборда через Prometheus/Grafana, Redis-кэш, параллельная сборка блоков, проверка индексов и тюнинг пула БД.",
+          },
+        ],
+        exploreTitle: "Подробнее на сайте",
+        casesLabel: "кейсы",
+        casesDesc: "подробный разбор проектов, миграций и продакшен-задач.",
+        resumeLabel: "резюме",
+        resumeDesc: "опыт работы, стек и формат взаимодействия.",
+      }
+    : {
+        description:
+          "Valerii Tikhomirov — Backend-Focused Senior Full-Stack Engineer: production care retainers, fixed-price checkups, and contract product engineering.",
+        doorsTitle: "How I can help",
+        doors: [
+          {
+            title: "Keep your product running",
+            body: "Fixed-price production checkup, cleanup, and predictable monthly care plans for live sites, APIs, SaaS apps, and bots — with backups, monitoring, and a monthly health report.",
+            cta: "Production care & checkup →",
+            href: careHref,
+          },
+          {
+            title: "Build, improve, or fix",
+            body: "Project and contract engineering: backend systems, APIs, billing, migrations, PostgreSQL optimization, bots, and Vue / React / Astro frontends from ready designs.",
+            cta: "Development & contracts →",
+            href: workHref,
+          },
+        ],
+        proofTitle: "Selected proof",
+        proofs: [
+          {
+            title: "MindLog — independent SaaS since 2019",
+            body: "13,700+ registered users, paying subscribers, automated billing with proportional refunds, multi-layer brute-force defense, and Ansible nighttime migration.",
+          },
+          {
+            title: "Yii2 PHP 7 → 8.4 migration in two days",
+            body: "Major dependency upgrades, 783 PHPStan level-5 errors resolved to zero, automated test suite added, CI quality gate wired in, zero post-deploy regressions.",
+          },
+          {
+            title: "Go mobile backend: 20+ s → ~1 s dashboard",
+            body: "Prometheus/Grafana profiling, Redis caching, async parallel block assembly, index review, and DB connection-pool tuning under live load.",
+          },
+        ],
+        exploreTitle: "Explore the site",
+        casesLabel: "selected work",
+        casesDesc: "detailed case studies covering production systems, migrations, and optimization.",
+        resumeLabel: "resume",
+        resumeDesc: "structured career summary, core stack, and working style.",
+      };
 ---
 
-<Layout title={title} lang={lang}>
+<Layout title={title} lang={lang} description={ui.description}>
   <SiteNav lang={lang} />
   <div class="container md-content">
     <Content />
 
-    {
-      lang === "en" && (
-        <>
-          <section class="section-block">
-            <h2>Best-fit work</h2>
-            <div class="proof-list">
-              <article class="proof-item">
-                <h3>Backend-heavy product areas</h3>
-                <p>
-                  APIs, business logic, critical workflows, reliability, and
-                  long-running systems.
-                </p>
-              </article>
-              <article class="proof-item">
-                <h3>SaaS and internal tools</h3>
-                <p>
-                  Products that need pragmatic engineering, careful ownership,
-                  and steady delivery.
-                </p>
-              </article>
-              <article class="proof-item">
-                <h3>Migrations and optimization</h3>
-                <p>
-                  Security hardening, billing flows, PostgreSQL work,
-                  performance fixes, and system cleanup.
-                </p>
-              </article>
-            </div>
-          </section>
+    <section class="section-block">
+      <h2>{ui.doorsTitle}</h2>
+      <div class="card-grid">
+        {
+          ui.doors.map((door) => (
+            <article class="site-card door-card">
+              <div>
+                <h3>{door.title}</h3>
+                <p>{door.body}</p>
+              </div>
+              <p class="door-card-link">
+                <a href={door.href}>{door.cta}</a>
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
 
-          <section class="section-block">
-            <h2>Selected proof</h2>
-            <div class="proof-list">
-              <article class="proof-item">
-                <h3>MindLog</h3>
-                <p>
-                  Built and run with major solo ownership across backend,
-                  infrastructure, billing, and product-critical systems.
-                </p>
-              </article>
-              <article class="proof-item">
-                <h3>Go mobile backend</h3>
-                <p>
-                  Reduced a slow dashboard flow from 20+ seconds to around 1
-                  second and handled business-logic-heavy backend work.
-                </p>
-              </article>
-              <article class="proof-item">
-                <h3>Call-center CRM</h3>
-                <p>
-                  Reworked a fragile bonus-calculation subsystem around safer
-                  recalculation, raw data preservation, and PostgreSQL-heavy
-                  improvements.
-                </p>
-              </article>
-            </div>
-          </section>
+    <section class="section-block">
+      <h2>{ui.proofTitle}</h2>
+      <div class="proof-list">
+        {
+          ui.proofs.map((proof) => (
+            <article class="proof-item">
+              <h3>{proof.title}</h3>
+              <p>{proof.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
 
-          <section class="section-block">
-            <h2>Explore the site</h2>
-            <ul class="explore-list">
-              <li>
-                <a href="/selected-work">selected work</a>
-                — Short case-study style summaries of the strongest backend and
-                product work.
-              </li>
-              <li>
-                <a href="/work-with-me">work with me</a>
-                — Preferred collaboration format, best-fit projects, and how I
-                usually work.
-              </li>
-              <li>
-                <a href="/resume">resume</a>
-                — A structured background summary with core experience, stack,
-                and working style.
-              </li>
-            </ul>
-          </section>
-        </>
-      )
-    }
-
+    <section class="section-block">
+      <h2>{ui.exploreTitle}</h2>
+      <ul class="explore-list">
+        <li>
+          <a href={casesHref}>{ui.casesLabel}</a> — {ui.casesDesc}
+        </li>
+        <li>
+          <a href={resumeHref}>{ui.resumeLabel}</a> — {ui.resumeDesc}
+        </li>
+      </ul>
+    </section>
   </div>
 </Layout>

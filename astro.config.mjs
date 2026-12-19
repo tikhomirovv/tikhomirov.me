@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // Static output (default) — GitHub Pages uploads ./dist from workflow.
 export default defineConfig({
-  site: "https://tikhomirov.me",
+  site: "https://tikhomirov.dev",
   integrations: [mdx()],
   vite: {
     plugins: [tailwindcss()],

@@ -1,0 +1,90 @@
+---
+/**
+ * Shared Contract / Project Development page for /work-with-me (EN) and /ru/work-with-me (RU).
+ */
+import Layout from "../../layouts/Layout.astro";
+import SiteNav from "../SiteNav.astro";
+import type { Lang } from "../../i18n/config";
+import { SITE_MAILTO, SITE_URL } from "../../site/site-links";
+import { workWithMeContent } from "../../data/work-with-me";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = workWithMeContent[lang];
+---
+
+<Layout title={c.metaTitle} lang={lang} description={c.metaDescription}>
+  <SiteNav lang={lang} />
+
+  <div class="container">
+    <header class="page-intro">
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h1>{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+    </header>
+
+    <section class="section-block">
+      <h2>{c.helpTitle}</h2>
+      <div class="proof-list">
+        {
+          c.helpItems.map((item) => (
+            <article class="proof-item">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>{c.bestFitTitle}</h2>
+      <ul>
+        {c.bestFitItems.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <section class="section-block">
+      <h2>{c.howTitle}</h2>
+      <ul>
+        {c.howItems.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <section class="section-block">
+      <h2>{c.engagementTitle}</h2>
+      <div class="proof-list">
+        {
+          c.engagementItems.map((item) => (
+            <article class="proof-item">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>{c.notFitTitle}</h2>
+      <ul>
+        {c.notFitItems.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <section class="section-block cta-block">
+      <h2>{c.ctaTitle}</h2>
+      <p>{c.ctaLead}</p>
+      <p>
+        <a href={SITE_URL.telegram} target="_blank" rel="noopener noreferrer"
+          >{c.ctaTelegramLabel}</a
+        >
+        {" · "}
+        <a href={SITE_MAILTO}>{c.ctaEmailLabel}</a>
+      </p>
+    </section>
+  </div>
+</Layout>

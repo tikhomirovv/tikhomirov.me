@@ -1,0 +1,54 @@
+---
+/**
+ * Shared Selected Work / Case Studies page for /selected-work (EN) and /ru/selected-work (RU).
+ */
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Layout from "../../layouts/Layout.astro";
+import SiteNav from "../SiteNav.astro";
+import type { Lang } from "../../i18n/config";
+import { selectedWorkContent } from "../../data/selected-work";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = selectedWorkContent[lang];
+
+const careHref = getRelativeLocaleUrl(lang, "care");
+const workHref = getRelativeLocaleUrl(lang, "work-with-me");
+const resumeHref = getRelativeLocaleUrl(lang, "resume");
+---
+
+<Layout title={c.metaTitle} lang={lang} description={c.metaDescription}>
+  <SiteNav lang={lang} />
+
+  <div class="container">
+    <header class="page-intro">
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h1>{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+    </header>
+
+    {
+      c.cases.map((item) => (
+        <section class="case-block">
+          <h2>{item.title}</h2>
+          <p class="case-meta">{item.meta}</p>
+          <ul>
+            {item.bullets.map((b) => <li>{b}</li>)}
+          </ul>
+        </section>
+      ))
+    }
+
+    <section class="section-block cta-block">
+      <h2>{c.moreTitle}</h2>
+      <p>
+        {c.moreBeforeCare}<a href={careHref}>{c.moreCareLabel}</a>
+        {c.moreBetween}<a href={workHref}>{c.moreWorkLabel}</a>
+        {c.moreAfter}<a href={resumeHref}>{c.moreResumeLabel}</a>.
+      </p>
+    </section>
+  </div>
+</Layout>

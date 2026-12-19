@@ -1,6 +1,6 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-// import LanguageSwitcher from "./LanguageSwitcher.astro";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
 import type { Lang } from "../i18n/config";
 
 interface Props {
@@ -14,13 +14,29 @@ const items =
   lang === "en"
     ? [
         { href: getRelativeLocaleUrl(lang, ""), label: "home" },
-        { href: "/selected-work", label: "selected work" },
-        { href: "/work-with-me", label: "work with me" },
+        { href: getRelativeLocaleUrl(lang, "care"), label: "care" },
+        {
+          href: getRelativeLocaleUrl(lang, "work-with-me"),
+          label: "work with me",
+        },
+        {
+          href: getRelativeLocaleUrl(lang, "selected-work"),
+          label: "selected work",
+        },
         { href: getRelativeLocaleUrl(lang, "resume"), label: "resume" },
       ]
     : [
-        { href: getRelativeLocaleUrl(lang, ""), label: "home" },
-        { href: getRelativeLocaleUrl(lang, "resume"), label: "resume" },
+        { href: getRelativeLocaleUrl(lang, ""), label: "главная" },
+        { href: getRelativeLocaleUrl(lang, "care"), label: "поддержка" },
+        {
+          href: getRelativeLocaleUrl(lang, "work-with-me"),
+          label: "разработка",
+        },
+        {
+          href: getRelativeLocaleUrl(lang, "selected-work"),
+          label: "кейсы",
+        },
+        { href: getRelativeLocaleUrl(lang, "resume"), label: "резюме" },
       ];
 ---
 
@@ -43,9 +59,5 @@ const items =
       })
     }
   </nav>
-  {/*
-    Language switcher: temporarily disabled — site surface is English-only for now.
-    Restore: import LanguageSwitcher + <LanguageSwitcher /> below the nav.
-  */}
-  {/* <LanguageSwitcher /> */}
+  <LanguageSwitcher />
 </div>

@@ -1,0 +1,129 @@
+---
+/**
+ * Shared Production Care & Support landing page rendered for /care (EN) and /ru/care (RU).
+ */
+import Layout from "../../layouts/Layout.astro";
+import SiteNav from "../SiteNav.astro";
+import type { Lang } from "../../i18n/config";
+import { SITE_MAILTO, SITE_URL } from "../../site/site-links";
+import { careEn } from "../../data/care.en";
+import { careRu } from "../../data/care.ru";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = lang === "ru" ? careRu : careEn;
+---
+
+<Layout title={c.metaTitle} lang={lang} description={c.metaDescription}>
+  <SiteNav lang={lang} />
+
+  <div class="container">
+    <header class="page-intro">
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h1>{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+    </header>
+
+    <section class="section-block">
+      <h2>{c.forWhomTitle}</h2>
+      <ul>
+        {c.forWhomItems.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <section class="section-block">
+      <h2>{c.checkupTitle}</h2>
+      <p class="lead">{c.checkupLead}</p>
+      <div class="card-grid">
+        {
+          c.checkupTiers.map((tier) => (
+            <article class="site-card">
+              <h3>{tier.name}</h3>
+              <p class="price-tag">{tier.price}</p>
+              <p>{tier.desc}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <h3>{c.checkupIncludesTitle}</h3>
+      <ul>
+        {c.checkupIncludes.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <div class="callout-note">
+        <p>{c.checkupCreditNote}</p>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>{c.retainerTitle}</h2>
+      <p class="lead">{c.retainerLead}</p>
+      <div class="card-grid">
+        {
+          c.retainerTiers.map((tier) => (
+            <article class="site-card">
+              <h3>{tier.name}</h3>
+              <p class="price-tag">{tier.price}</p>
+              <p>{tier.summary}</p>
+              <ul>
+                {tier.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+
+      <ul>
+        {c.retainerRules.map((rule) => <li>{rule}</li>)}
+      </ul>
+    </section>
+
+    <section class="section-block">
+      <h2>{c.howTitle}</h2>
+      <div class="proof-list">
+        {
+          c.howItems.map((item) => (
+            <article class="proof-item">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>{c.reportTitle}</h2>
+      <p class="lead">{c.reportLead}</p>
+      <div class="report-box">
+        <p class="report-box-meta">{c.reportMeta}</p>
+        <ul>
+          {c.reportLines.map((line) => <li>{line}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>{c.stackTitle}</h2>
+      <p>{c.stackBody}</p>
+      <p class="lead">{c.stackExcluded}</p>
+    </section>
+
+    <section class="section-block cta-block">
+      <h2>{c.ctaTitle}</h2>
+      <p>{c.ctaLead}</p>
+      <p class="lead">{c.ctaPrompt}</p>
+      <p>
+        <a href={SITE_URL.telegram} target="_blank" rel="noopener noreferrer"
+          >{c.ctaTelegramLabel}</a
+        >
+        {" · "}
+        <a href={SITE_MAILTO}>{c.ctaEmailLabel}</a>
+      </p>
+    </section>
+  </div>
+</Layout>

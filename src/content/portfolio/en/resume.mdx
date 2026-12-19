@@ -1,6 +1,6 @@
 ---
 title: "Valerii Tikhomirov | Resume"
-description: "Backend-focused senior full-stack engineer — experience, stack, and working style."
+description: "Backend-focused senior full-stack engineer — experience, stack, engineering highlights, and working style."
 ---
 
 <header class="page-intro">
@@ -9,10 +9,10 @@ description: "Backend-focused senior full-stack engineer — experience, stack, 
 
 # Valerii Tikhomirov
 
-**Backend-Focused Senior Full-Stack Engineer**
-Remote · Available for contract, freelance, and part-time product work
+**Backend-Focused Senior Full-Stack Engineer**  
+Remote · UTC+3 · Async-first
 
-[email](mailto:v.tikhomirov.dev+site@gmail.com) · [github](https://github.com/tikhomirovv) · [telegram](https://t.me/ambivalerii)
+[email](mailto:v.tikhomirov.dev+site@gmail.com) · [telegram](https://t.me/ambivalerii) · [github](https://github.com/tikhomirovv)
 
 </header>
 
@@ -20,31 +20,30 @@ Remote · Available for contract, freelance, and part-time product work
 
 ## Profile
 
-Backend-focused senior full-stack engineer for SaaS products, internal tools, APIs, microservices, and business-critical web systems. Best fit for backend-heavy work that needs ownership, reliability, and strong autonomous execution.
+Backend-focused senior full-stack engineer with 16+ years across SaaS products, APIs, and business-critical web systems. Strongest in backend-heavy work that needs real ownership and steady senior judgment — billing and subscriptions, production security, infrastructure migrations, performance optimization, and long-running services that have to keep running.
 
-I work best in flexible remote collaborations where I can take responsibility for an important service or product area and move it forward with clear engineering judgment and low management overhead. Especially strong in billing, security, migrations, business logic, performance optimization, and long-running backend systems.
+I built and continue to operate an independent SaaS product solo since 2019 — now serving 13,700+ registered users, with paying subscribers and multi-year retention from heavy users. I also handle frontend engineering in **Vue**, **React**, and **Astro** (implementation and UI wiring from ready designs).
 
-I also use AI tooling as a practical force multiplier for research, implementation, migrations, and technical exploration while keeping engineering judgment, review, and responsibility on the human side.
+I work as a deliberate operator of AI agents across the full engineering loop — research, architecture, and implementation — while keeping every decision, every code review, and every production outcome on the human side.
 
 ---
 
-## Best-Fit Work
+## Engineering Highlights
 
-- backend-heavy product work
-- APIs and business logic
-- SaaS products and internal tools
-- migrations and modernization
-- billing, subscriptions, and money-related flows
-- performance and PostgreSQL-heavy optimization
-- long-running systems that need reliable ownership
+- Operating **MindLog** solo since 2019 — 13,700+ registered users, paying subscribers, multi-year retention — with full backend, infrastructure, billing, and security ownership.
+- Migrated a large Yii2 PHP 7 codebase directly to **PHP 8.4 in two days** — major dependency jumps, security advisories closed, **all 783 PHPStan errors resolved to zero at level 5**, automated test suite added, PHPStan wired into CI, zero post-deploy regressions.
+- Reduced a slow GraphQL-heavy dashboard from **20+ seconds to ~1 second** in a Go mobile backend — Redis caching, asynchronous parallel content assembly, index review, and DB connection-pool tuning.
+- Rewrote a production Telegram bot from scratch on a modern library in **~4 days** — clean cutover, feature parity preserved, scope expanded, UX improved.
+- Neutralized a sustained brute-force attack (thousands of malicious requests/minute at peak, lasting weeks) through layered defenses: Nginx rate limiting, IP/header heuristics, 2FA, session awareness, and proof-of-work captcha.
+- Built fully automated billing and subscriptions — auto-renewal, proportional refunds, plan switching, receipts, and tax registration — with zero manual intervention on user money flows.
 
 ---
 
 ## Core Stack
 
-**Backend:** PHP, Go, Node.js, PostgreSQL, MySQL, Redis, REST, GraphQL
-**Systems and product work:** billing, subscriptions, security, migrations, performance optimization, microservices, business logic
-**Frontend and tooling:** Vue, TypeScript, React (admin tools), Docker, Ansible, GitLab CI, Linux, Nginx
+**Backend:** PHP, Go, Node.js, TypeScript, PostgreSQL, MySQL, Redis, REST, GraphQL, gRPC  
+**Frontend:** Vue, Nuxt, React, Astro, Tailwind CSS  
+**Ops & Tooling:** Docker, Ansible, GitLab CI, Linux, Nginx, Prometheus, Grafana, Loki
 
 ---
 
@@ -54,46 +53,29 @@ I also use AI tooling as a practical force multiplier for research, implementati
 
 <div class="site-card resume-job">
 
-### MindLog - Founder & Primary Engineer
+### MindLog — Solo Engineer · Independent SaaS Product
 
-_Sep 2019 - present_ · [mindlog.app](https://mindlog.app)
+_Sep 2019 – present_ · [mindlog.app](https://mindlog.app)
 
-Built and evolved a journaling product with major solo ownership across backend, infrastructure, billing, product logic, Telegram integration, and user-facing systems.
+End-to-end technical and operational ownership of a live journaling SaaS product (13,700+ registered users, paying subscribers, multi-year retention).
 
-- Built and maintained the core product architecture, REST API, database design, SPA, CI/CD workflows, and supporting microservices.
-- Executed a high-risk infrastructure and domain migration across hosting environments, including files, database, and environment setup, with a controlled cutover strategy to minimize downtime and protect live user data.
-- Designed and implemented layered security protections against sustained brute-force attacks, including rate limiting, IP-based controls, 2FA, session awareness, and proof-of-work captcha; reduced meaningful attack attempts to rare edge cases and eventually stopped the attack campaign.
-- Built and evolved billing and subscription flows with a dedicated payment microservice, safe auto-renewal logic, proportional refunds, plan switching, and automated receipt handling.
-- Rewrote and modernized a large Telegram bot while upgrading related platform and runtime pieces in a low-test legacy codebase.
+- Core architecture, REST API, PostgreSQL/Redis, Vue SPA, Nuxt marketing site, Telegram bot, CI/CD, and Docker/Ansible infrastructure.
+- Executed a controlled nighttime infrastructure and domain migration as code (Ansible), eliminating split-write risks and preserving live user data.
+- Built layered brute-force defenses, automated billing/refunds/tax receipts, and completed a two-day Yii2 PHP 7 → 8.4 modernization (783 → 0 PHPStan errors) with zero post-deploy regressions.
 
 </div>
 
 <div class="site-card resume-job">
 
-### Jupiter Soft - Backend / Full-Stack Engineer
+### Jupiter Soft — Backend / Full-Stack Engineer
 
-_Feb 2018 - present_ · [jupiter-soft.com](https://jupiter-soft.com/)
+_Feb 2018 – present_ · [jupiter-soft.com](https://jupiter-soft.com/)
 
-Worked across several production systems with high backend ownership, including CRM, statistics and push microservices, and a Go-based mobile backend.
+Long-term backend ownership across several production systems:
 
-#### Go mobile backend
-
-- Served as the primary backend engineer for a mobile product in the meditation / affirmations space, coordinating with mobile engineers, managers, DevOps, and a separate payments-related backend.
-- Implemented business-logic-heavy features, including streak and activity logic for a tree-growth mechanic driven by consecutive usage patterns and recovery rules.
-- Optimized a slow dashboard flow in a GraphQL-heavy path and reduced response time from 20+ seconds to around 1 second through caching and SQL-level improvements.
-- Worked on subscription-related backend issues, push scheduling logic, timezone normalization, and multilingual email templating, including a reusable Go template library.
-
-#### Call-center CRM
-
-- Took ownership of a fragile bonus-calculation subsystem with weak legacy architecture and recurring correctness problems.
-- Reworked the architecture around raw data preservation and safe recalculation, reducing the risk of irreversible data issues and making recovery from failures possible.
-- Improved PostgreSQL-heavy performance in several areas, including query cleanup, indexing, and advanced SQL work for business-critical reporting and calculations.
-
-#### Statistics and push microservices
-
-- Maintained and evolved multiple supporting backend services in parallel with CRM responsibilities.
-- Worked with event collection and aggregation flows, where one service stored raw data and another aggregated it for downstream API consumers.
-- Maintained service integrations and SDK support across PHP and Go ecosystems.
+- **Go mobile backend:** primary backend engineer for a meditation/affirmations app; optimized a 20+ second GraphQL dashboard to ~1 second (Redis cache, parallel assembly, index review, DB pool tuning); owned streak/activity logic, timezone-aware push scheduling, gRPC payments coordination, and a multilingual Go email library.
+- **Call-center CRM:** redesigned a fragile bonus-calculation subsystem around raw-data preservation and safe idempotent recalculation; optimized heavy PostgreSQL reporting with indexing, query cleanup, and window functions.
+- **Statistics & push microservices:** owned event-collection, aggregation API, and Go push services in parallel with CRM work; maintained PHP and Go SDKs.
 
 </div>
 
@@ -101,10 +83,8 @@ Worked across several production systems with high backend ownership, including 
 
 ### Earlier Background
 
-- **Poiskvill.ru** - built and evolved a custom booking-like platform from the ground up with long-term end-to-end ownership.
-- **Propeller Ads** - internal backend systems, refactoring, optimization, and auditing.
-- **Dengi Online** - AML-related checks, XML integrations, and scoring flows.
-- **Freelance / smaller web projects** - websites, landing pages, and small business systems.
+- **Poiskvill.ru** _(2010 – 2015)_ — built and evolved a custom booking platform from scratch across server setup, backend, frontend, admin tools, partner portal, and customer checkout.
+- **585 Zolotoy, Propeller Ads, Dengi Online** _(2016 – 2018)_ — internal CRM, scoring, AML checks, auditing, refactoring, and backend optimization.
 
 </div>
 
@@ -112,32 +92,15 @@ Worked across several production systems with high backend ownership, including 
 
 ---
 
-## Working Style
+## Working Style & Languages
 
-- independent and low-management-overhead
-- careful with live systems, user data, and money-related logic
-- comfortable entering imperfect systems and making them more reliable
-- stronger in written asynchronous communication than in spoken English
-
----
-
-## Engagement Preference
-
-- remote
-- flexible
-- project-based, contract, or part-time
-- focused on outcomes and responsibility rather than office-style availability
+- Independent ownership, low-management-overhead execution, careful with live data and billing.
+- Remote, flexible collaboration: ongoing production care retainers, project-based contracts, or part-time product work.
+- **Russian** — Native · **English** — Asynchronous written communication.
 
 ---
 
 ## Education
 
-**ITMO University** - Saint Petersburg, 2011
-Software for computing machinery and automated systems
-
----
-
-## Languages
-
-- **Russian** - Native
-- **English** - Basic working level; stronger in written communication than in spoken communication
+**ITMO University** — Saint Petersburg, 2011  
+Software for Computing Machinery and Automated Systems.
