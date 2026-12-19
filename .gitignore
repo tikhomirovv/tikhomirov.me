@@ -8,14 +8,5 @@
 dist
 node_modules
 
-# Agent-facing exports (scripts/generate-agent-files.ts → public/, copied to dist/)
-public/llms.txt
-public/index.md
-public/care.md
-public/work-with-me.md
-public/selected-work.md
-public/resume.md
-public/ru/
-
 TODO.md
 .career-docs

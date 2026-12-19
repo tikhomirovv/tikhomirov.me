@@ -3,10 +3,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "generate:agent": "bun run scripts/generate-agent-files.ts",
-    "dev": "bun run generate:agent && astro dev",
+    "dev": "astro dev",
     "check": "astro check",
-    "build": "bun run generate:agent && astro build",
+    "build": "astro build",
     "preview": "astro preview"
   },
   "devDependencies": {

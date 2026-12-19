@@ -1,0 +1,17 @@
+# Valerii Tikhomirov
+
+> Backend-focused senior full-stack engineer. I help maintain live web products and take on project-based engineering work. Remote and async-first.
+
+## English
+
+- [Production Care](https://tikhomirov.dev/care/): Fixed-price production checkups and monthly maintenance for live sites, APIs, SaaS products, and bots. See the page for pricing and terms.
+- [Development and contracts](https://tikhomirov.dev/work-with-me/): Backend systems, integrations, billing, migrations, and performance work.
+- [Selected work](https://tikhomirov.dev/selected-work/): Production case studies, including MindLog and a Go backend.
+- [Resume](https://tikhomirov.dev/resume/): Experience, stack, working style, and contact details.
+
+## Русский
+
+- [Поддержка и техосмотр](https://tikhomirov.dev/ru/care/): Техосмотр и сопровождение работающих сайтов, сервисов, API и ботов. Цены и условия — на странице.
+- [Разработка и доработка](https://tikhomirov.dev/ru/work-with-me/): Бэкенд, интеграции, биллинг, миграции и оптимизация производительности.
+- [Кейсы](https://tikhomirov.dev/ru/selected-work/): MindLog, Go-бэкенд и другие проекты.
+- [Резюме](https://tikhomirov.dev/ru/resume/): Опыт, стек, формат работы и контакты.
