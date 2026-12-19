@@ -76,7 +76,7 @@ export const careEn: CarePageContent = {
     "A plain-English written report (red / yellow / green risks) and a fixed quote for any needed cleanup.",
   ],
   checkupCreditNote:
-    "100% of the checkup fee is credited toward follow-on cleanup or your first month of a Care Plan if we continue within 30 days. Fixing a broken legacy system is always quoted and completed separately before a monthly plan starts.",
+    "100% of the checkup fee is credited toward follow-on cleanup or your first month of a Care Plan if we continue within 30 days. If I see upfront that the project is outside my profile or I can't bring real value, I'll say so immediately and won't charge you — and if the checkup report doesn't deliver a concrete risk list and an actionable plan, I refund 100% of the fee. Fixing broken legacy systems is always quoted and completed separately before a monthly plan starts.",
   retainerTitle: "Step 2: Monthly Care Plans",
   retainerLead:
     "Once your system is healthy, you pay for calm predictability: ongoing monitoring, preventive maintenance, a reserved block of engineering hours, and a clear monthly report.",
@@ -137,7 +137,7 @@ export const careEn: CarePageContent = {
   ],
   stackTitle: "Core stack I support",
   stackBody:
-    "PHP, Go, Node.js, TypeScript, PostgreSQL, MySQL, Redis, Linux/VPS, Docker, Ansible, Nginx, GitLab CI, Telegram bots, billing integrations, plus Vue, React, and Astro frontends.",
+    "PHP, Go, Node.js, TypeScript, PostgreSQL, MySQL, Redis, Linux/VPS, Docker, Ansible, Nginx, GitLab CI, Telegram bots, and billing integrations — plus the UI side (admin panels, sites, API wiring) when a task needs to be shipped end-to-end.",
   stackExcluded:
     "Not a fit: 1C-Bitrix, projects without server/repo access, or gray-area niches.",
   ctaTitle: "Start with a short message",

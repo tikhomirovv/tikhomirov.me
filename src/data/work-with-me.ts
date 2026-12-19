@@ -29,7 +29,7 @@ export const workWithMeContent: Record<Lang, WorkWithMeContent> = {
   en: {
     metaTitle: "Work With Me | Valerii Tikhomirov",
     metaDescription:
-      "Contract and project-based full-stack engineering: backend systems, APIs, migrations, performance, and Vue/React/Astro frontend implementation.",
+      "Contract and project-based full-stack engineering: backend systems, APIs, migrations, performance, and end-to-end delivery including the UI side.",
     eyebrow: "Development & contracts",
     h1: "Build, improve, or fix — backend-heavy product work and reliable full-stack delivery.",
     lead: "I work best when I can take ownership of an important product area, understand the real constraints, and ship cleanly without constant supervision.",
@@ -48,8 +48,8 @@ export const workWithMeContent: Record<Lang, WorkWithMeContent> = {
         body: "Legacy migrations (e.g., PHP 7 → 8.4), PostgreSQL optimization, caching, and safer architecture around fragile areas.",
       },
       {
-        title: "Frontend implementation (Vue, React, Astro)",
-        body: "Websites, SPAs, admin panels, and UI wiring from an existing design or component system — focused on working software, not from-scratch visual design.",
+        title: "End-to-end UI delivery when needed",
+        body: "Backend and production come first, but I comfortably handle the interface side too — admin panels, sites, and API integration — so features ship end-to-end without waiting on a separate frontend handoff (no from-scratch visual design).",
       },
     ],
     bestFitTitle: "Best-fit projects",
@@ -63,7 +63,7 @@ export const workWithMeContent: Record<Lang, WorkWithMeContent> = {
     howItems: [
       "Understand the real problem first, not just the requested patch.",
       "Work independently in asynchronous remote collaboration (UTC+3).",
-      "Deliberate operator of AI agents across research, architecture, and implementation — review, engineering judgment, and production responsibility stay human.",
+      "AI-augmented workflow, zero vibe-coding: agents accelerate research and mechanical implementation, while architecture, every diff, tests/CI gates, and production safety stay strictly human-owned (e.g., migrating a legacy Yii2 app from PHP 7 to 8.4 with 783 → 0 PHPStan errors in two days).",
       "Careful with live systems, user data, and money-related logic.",
     ],
     engagementTitle: "Preferred engagement model",
@@ -96,7 +96,7 @@ export const workWithMeContent: Record<Lang, WorkWithMeContent> = {
   ru: {
     metaTitle: "Разработка и доработки | Валерий Тихомиров",
     metaDescription:
-      "Проектная и контрактная full-stack разработка: бэкенд, API, биллинг, миграции, оптимизация и фронтенд на Vue, React, Astro по готовому дизайну.",
+      "Проектная и контрактная full-stack разработка: бэкенд, API, биллинг, миграции, оптимизация и доведение задач до прода целиком, включая интерфейсную часть.",
     eyebrow: "Разработка и контракты",
     h1: "Разработка, доработка, починка — бэкенд, инфраструктура и надёжный full-stack.",
     lead: "Лучше всего работаю там, где можно взять ответственность за важную часть продукта, разобраться в реальной задаче и спокойно довести её до продакшена без микроменеджмента.",
@@ -115,8 +115,8 @@ export const workWithMeContent: Record<Lang, WorkWithMeContent> = {
         body: "Миграции легаси (например, PHP 7 → 8.4), оптимизация PostgreSQL, кэширование и приведение хрупких модулей в порядок.",
       },
       {
-        title: "Фронтенд (Vue, React, Astro)",
-        body: "Сайты, SPA, админки и вёрстка по готовому дизайну или дизайн-системе — отвечаю за работоспособность, не придумываю визуал с нуля.",
+        title: "Интерфейсная часть — чтобы довести задачу целиком",
+        body: "Основной фокус — бэкенд и продакшен, но при необходимости спокойно закрываю и интерфейсную часть (админки, сайты, интеграция с API), чтобы довести задачу до прода без поиска отдельного фронтендера (без дизайна с нуля).",
       },
     ],
     bestFitTitle: "Какие задачи подходят лучше всего",
@@ -130,7 +130,7 @@ export const workWithMeContent: Record<Lang, WorkWithMeContent> = {
     howItems: [
       "Сначала разбираюсь в корне проблемы, а не просто леплю быстрый костыль.",
       "Работаю удалённо и преимущественно асинхронно (МСК / UTC+3).",
-      "Использую AI-агентов в Cursor на всём цикле (исследование, архитектура, реализация), но ревью, решения и ответственность за прод всегда остаются на мне.",
+      "Современный агентный workflow без вайб-кода: агенты ускоряют исследование и рутину, а архитектура, каждый дифф, тесты/CI и ответственность за прод остаются на мне (пример: миграция Yii2 PHP 7 → 8.4 с 783 → 0 ошибок PHPStan за 2 дня).",
       "Аккуратен с живыми базами, релизами и деньгами пользователей.",
     ],
     engagementTitle: "Удобный формат сотрудничества",
