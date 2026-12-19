@@ -6,6 +6,9 @@ import SiteFooter from "../components/SiteFooter.astro";
 import YandexMetrika from "../components/YandexMetrika.astro";
 import type { Lang } from "../i18n/config";
 import { defaultLang } from "../i18n/config";
+import { markdownHrefForPathname } from "../lib/agent-export/markdown-href";
+import { SITE_EMAIL, SITE_URL } from "../site/site-links";
+import { SITE_ORIGIN } from "../lib/agent-export/site-origin";
 
 interface Props {
   title: string;
@@ -15,6 +18,29 @@ interface Props {
 }
 
 const { title, lang = defaultLang, description } = Astro.props;
+
+const mdHref = markdownHrefForPathname(Astro.url.pathname);
+const llmsTxtUrl = new URL("/llms.txt", SITE_ORIGIN);
+const mdAlternateUrl = mdHref ? new URL(mdHref, SITE_ORIGIN) : null;
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Valerii Tikhomirov",
+  alternateName: lang === "ru" ? "Валерий Тихомиров" : undefined,
+  url: SITE_ORIGIN,
+  email: SITE_EMAIL,
+  jobTitle: "Backend-Focused Senior Full-Stack Engineer",
+  sameAs: [SITE_URL.githubProfile, SITE_URL.telegram],
+  knowsAbout: [
+    "Production operations",
+    "PHP",
+    "Go",
+    "PostgreSQL",
+    "Site reliability",
+    "SaaS",
+  ],
+};
 ---
 
 <!doctype html>
@@ -25,6 +51,13 @@ const { title, lang = defaultLang, description } = Astro.props;
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="describedby" href={llmsTxtUrl.href} />
+    {
+      mdAlternateUrl && (
+        <link rel="alternate" type="text/markdown" href={mdAlternateUrl.href} />
+      )
+    }
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
   </head>
   <body class="terminal">
     <!-- Single place for page chrome: consistent top spacing for all routes. -->

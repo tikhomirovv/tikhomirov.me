@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
+    "generate:agent": "bun run scripts/generate-agent-files.ts",
+    "dev": "bun run generate:agent && astro dev",
     "check": "astro check",
-    "build": "astro build",
+    "build": "bun run generate:agent && astro build",
     "preview": "astro preview"
   },
   "devDependencies": {
@@ -21,6 +22,7 @@
   "dependencies": {
     "@astrojs/check": "^0.9.8",
     "@astrojs/mdx": "^5.0.3",
+    "@astrojs/sitemap": "^3.7.8",
     "terminal.css": "^0.7.5"
   }
 }
